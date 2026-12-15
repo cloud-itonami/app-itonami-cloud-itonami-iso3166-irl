@@ -1,0 +1,254 @@
+import type { PropertyDef as $PropertyDef } from '@osdk/client';
+import { $osdkMetadata } from '../../OntologyMetadata.js';
+import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ComplianceObligation } from './ComplianceObligation.js';
+import type { RegionalCultureItem } from './RegionalCultureItem.js';
+import type {
+  PropertyKeys as $PropertyKeys,
+  ObjectTypeDefinition as $ObjectTypeDefinition,
+  ObjectMetadata as $ObjectMetadata,
+} from '@osdk/client';
+import type {
+  ObjectSet as $ObjectSet,
+  Osdk as $Osdk,
+  OsdkObject as $OsdkObject,
+  PropertyValueWireToClient as $PropType,
+  SingleLinkAccessor as $SingleLinkAccessor,
+} from '@osdk/client';
+
+export namespace StatuteProvision {
+  export type PropertyKeys =
+    | 'amendmentCount'
+    | 'chapterTitle'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'entityId'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'lastAmendedAt'
+    | 'provisionCode'
+    | 'provisionText'
+    | 'updatedAt'
+    | 'validationDigest';
+
+  export interface Links {
+    readonly citingItem: $SingleLinkAccessor<RegionalCultureItem>;
+    readonly derivedObligation: $SingleLinkAccessor<ComplianceObligation>;
+  }
+
+  export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AmendmentCount'
+     */
+    readonly amendmentCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ChapterTitle'
+     */
+    readonly chapterTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'LastAmendedAt'
+     */
+    readonly lastAmendedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionCode'
+     */
+    readonly provisionCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProvisionText'
+     */
+    readonly provisionText: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
+  }
+  export type StrictProps = Props;
+
+  export interface ObjectSet extends $ObjectSet<StatuteProvision, StatuteProvision.ObjectSet> {}
+
+  export type OsdkInstance<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
+  > = $Osdk.Instance<StatuteProvision, OPTIONS, K>;
+
+  /** @deprecated use OsdkInstance */
+  export type OsdkObject<
+    OPTIONS extends never | '$rid' = never,
+    K extends keyof StatuteProvision.Props = keyof StatuteProvision.Props,
+  > = OsdkInstance<OPTIONS, K>;
+}
+
+export interface StatuteProvision extends $ObjectTypeDefinition {
+  osdkMetadata: typeof $osdkMetadata;
+  type: 'object';
+  apiName: 'StatuteProvision';
+  primaryKeyApiName: 'entityId';
+  primaryKeyType: 'string';
+  __DefinitionMetadata?: {
+    objectSet: StatuteProvision.ObjectSet;
+    props: StatuteProvision.Props;
+    linksType: StatuteProvision.Links;
+    strictProps: StatuteProvision.StrictProps;
+    requiredProps: 'entityId';
+    apiName: 'StatuteProvision';
+    description: 'A specific provision within Irish statute or EU directive relevant to market-entry compliance.';
+    displayName: 'Statute Provision';
+    icon: {
+      type: 'blueprint';
+      color: '#2D72D2';
+      name: 'cube';
+    };
+    implements: [];
+    interfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    inverseInterfaceMap: {
+      DomainGovernedArtifact: {};
+    };
+    links: {
+      citingItem: $ObjectMetadata.Link<RegionalCultureItem, false>;
+      derivedObligation: $ObjectMetadata.Link<ComplianceObligation, false>;
+    };
+    pluralDisplayName: '';
+    primaryKeyApiName: 'entityId';
+    primaryKeyType: 'string';
+    properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AmendmentCount'
+       */
+      amendmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ChapterTitle'
+       */
+      chapterTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'LastAmendedAt'
+       */
+      lastAmendedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionCode'
+       */
+      provisionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProvisionText'
+       */
+      provisionText: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+    };
+    rid: 'ri.StatuteProvision';
+    status: 'ACTIVE';
+    titleProperty: 'entityId';
+    type: 'object';
+    visibility: undefined;
+  };
+}
+
+export const StatuteProvision = {
+  type: 'object',
+  apiName: 'StatuteProvision',
+  osdkMetadata: $osdkMetadata,
+  primaryKeyApiName: 'entityId',
+  primaryKeyType: 'string',
+  internalDoNotUseMetadata: {
+    rid: 'ri.StatuteProvision',
+  },
+} satisfies StatuteProvision & { internalDoNotUseMetadata: { rid: string } } as StatuteProvision;
