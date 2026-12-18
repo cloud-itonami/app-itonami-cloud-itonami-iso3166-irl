@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatuteProvision } from './StatuteProvision.js';
+import type { Iso3166IrlSchemeEntry } from './Iso3166IrlSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegionalCultureItem {
+export namespace Iso3166IrlReceipt {
   export type PropertyKeys =
-    | 'catalogCategory'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'itemName'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'summary'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly referencedProvisions: StatuteProvision.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166IrlSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace RegionalCultureItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace RegionalCultureItem {
     /**
      *   property status: active
      *
-     *   display name: 'ItemName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly itemName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Summary'
+     *   display name: 'RootCid'
      */
-    readonly summary: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace RegionalCultureItem {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegionalCultureItem, RegionalCultureItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166IrlReceipt, Iso3166IrlReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegionalCultureItem.Props = keyof RegionalCultureItem.Props,
-  > = $Osdk.Instance<RegionalCultureItem, OPTIONS, K>;
+    K extends keyof Iso3166IrlReceipt.Props = keyof Iso3166IrlReceipt.Props,
+  > = $Osdk.Instance<Iso3166IrlReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegionalCultureItem.Props = keyof RegionalCultureItem.Props,
+    K extends keyof Iso3166IrlReceipt.Props = keyof Iso3166IrlReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegionalCultureItem extends $ObjectTypeDefinition {
+export interface Iso3166IrlReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegionalCultureItem';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Iso3166IrlReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegionalCultureItem.ObjectSet;
-    props: RegionalCultureItem.Props;
-    linksType: RegionalCultureItem.Links;
-    strictProps: RegionalCultureItem.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'RegionalCultureItem';
-    description: 'A catalog entry documenting an Irish national dish, protected product, beverage, craft, festival, or heritage site with cited provenance.';
-    displayName: 'Regional Culture Catalog Item';
+    objectSet: Iso3166IrlReceipt.ObjectSet;
+    props: Iso3166IrlReceipt.Props;
+    linksType: Iso3166IrlReceipt.Links;
+    strictProps: Iso3166IrlReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166IrlReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-IRL.';
+    displayName: 'ISO3166-IRL Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface RegionalCultureItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencedProvisions: $ObjectMetadata.Link<StatuteProvision, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166IrlSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface RegionalCultureItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface RegionalCultureItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ItemName'
+       *   display name: 'OntologyVerificationState'
        */
-      itemName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Summary'
+       *   display name: 'RootCid'
        */
-      summary: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface RegionalCultureItem extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegionalCultureItem';
+    rid: 'ri.Iso3166IrlReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegionalCultureItem = {
+export const Iso3166IrlReceipt = {
   type: 'object',
-  apiName: 'RegionalCultureItem',
+  apiName: 'Iso3166IrlReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegionalCultureItem',
+    rid: 'ri.Iso3166IrlReceipt',
   },
-} satisfies RegionalCultureItem & { internalDoNotUseMetadata: { rid: string } } as RegionalCultureItem;
+} satisfies Iso3166IrlReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166IrlReceipt;
